@@ -1,0 +1,35 @@
+<div class="completed">
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title> Kullanici girisi</mat-card-title>  
+  </mat-card-header>
+
+  <mat-card-content>
+<form class="example-form d-flex flex-column" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+  <mat-form-field class="example-full-width">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" placeholder="Ex. pat@example.com" type="email">
+    @if (loginForm.get('email')?.hasError('email') && !loginForm.get('email')?.hasError('required')) {
+      <mat-error>Please enter a valid email address</mat-error>
+    }
+    @if (loginForm.get('email')?.hasError('required')) {
+      <mat-error>Email is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field class="example-full-width" >
+    <mat-label>Sifre</mat-label>
+    <input  matInput formControlName="password" type="password" >
+    @if (loginForm.get('password')?.hasError('required')) {
+      <mat-error>Password is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  <div class="btn">
+   <a class="register" routerLink="/register">Kayit ol</a>
+  <button mat-flat-button type="submit" [disabled]="loginForm.invalid">giris yap</button>
+  </div>
+</form>
+  </mat-card-content>
+</mat-card>
+
+</div>
+

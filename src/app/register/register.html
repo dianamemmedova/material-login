@@ -1,0 +1,69 @@
+<div class="completed">
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Kayit ol</mat-card-title>  
+  </mat-card-header>
+
+  <mat-card-content>
+<form class="example-form d-flex flex-column" [formGroup]="RegisterForm" (ngSubmit)="onRegister()">
+     <mat-form-field class="example-full-width">
+    <mat-label>Ad</mat-label>
+    <input matInput formControlName="name" placeholder="adinizi girin" type="text">
+    @if ( RegisterForm.get('name')?.hasError('required')) {
+      <mat-error>Name is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+
+   <mat-form-field class="example-full-width">
+    <mat-label>SoyAd</mat-label>
+    <input matInput formControlName="lastname" placeholder="soyadinizi girin" type="text">
+    @if ( RegisterForm.get('lastname')?.hasError('required')) {
+      <mat-error>LastName is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" placeholder="Ex. pat@example.com" type="email">
+    @if (RegisterForm.get('email')?.hasError('email') && !RegisterForm.get('email')?.hasError('required')) {
+      <mat-error>Please enter a valid email address</mat-error>
+    }
+    @if (RegisterForm.get('email')?.hasError('required')) {
+      <mat-error>Email is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  
+  
+  <mat-form-field class="example-full-width" >
+    <mat-label>Sifre</mat-label>
+    <input  matInput formControlName="password" type="password" >
+    @if (RegisterForm.get('password')?.hasError('required')) {
+      <mat-error>Password is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+    <mat-form-field class="example-full-width" >
+    <mat-label>Tekrar Sifre</mat-label>
+    <input  matInput formControlName="repassword" type="password" >
+    @if (RegisterForm.get('repassword')?.hasError('required')) {
+      <mat-error>rePassword is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+
+    <mat-form-field class="example-full-width">
+    <mat-label>Addres</mat-label>
+    <input matInput formControlName="address" placeholder="adresinizi girin" type="text">
+    @if ( RegisterForm.get('address')?.hasError('required')) {
+      <mat-error>Name is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  <div class="btn">
+   <a class="register" routerLink="/login">giris yap</a>
+  <button mat-flat-button type="submit" [disabled]="RegisterForm.invalid">Kayit ol</button>
+  </div>
+</form>
+  </mat-card-content>
+</mat-card>
+
+</div>
+

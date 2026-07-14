@@ -1,0 +1,37 @@
+
+
+mat-card-title{
+    margin-bottom: 20px;
+}
+mat-card{
+    padding: 10px;
+}
+
+.example-form {
+  min-width: 400px;
+  max-width: 500px;
+  width: 100%;
+}
+.completed{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    margin-top: 100px;
+
+}
+
+.example-full-width {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.register{
+    text-decoration: none;
+    color: black;
+}
+.btn{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

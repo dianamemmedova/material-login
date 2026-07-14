@@ -1,0 +1,13 @@
+
+.my-nav {
+  background-color: var(--mat-sys-primary) !important;
+  color: var(--mat-sys-on-primary) !important; 
+}
+mat-toolbar{
+    display: flex;
+    justify-content: space-between;
+}
+a{
+  text-decoration: none;
+  color: white;
+}
